@@ -1,0 +1,17 @@
+# Lightweight set for Render free/starter tier (no paddle/insightface).
+Flask>=3.1
+Flask-Cors>=6.0
+Flask-JWT-Extended>=4.7
+pymongo[srv]>=4.13
+python-dotenv>=1.1
+bcrypt>=4.3
+Werkzeug>=3.1
+gunicorn>=22.0
+numpy>=1.26
+opencv-python-headless>=4.10
+Pillow>=10.0
+networkx>=3.3
+reportlab>=4.2
+PyMuPDF>=1.24
+scikit-learn>=1.5
+joblib>=1.4
