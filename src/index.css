@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Decorative brand wordmark font — used only for the "Pramaan" logotype,
+   never for body text or anything a screen reader needs to read as plain
+   type. See src/assets/fonts/Samarkan-LICENSE.txt: this font is shareware
+   and asks for a small registration fee before production use. */
+@font-face {
+  font-family: 'Samarkan';
+  src: url('./assets/fonts/Samarkan.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-bg text-slate-800 antialiased;
+  font-family: theme('fontFamily.sans');
+}
+
+:focus-visible {
+  outline: 2px solid #2469a8;
+  outline-offset: 2px;
+}
+
+/* Respect OS-level reduced motion by default. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* In-app "Reduce motion" preference, independent of the OS setting. */
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  transition-duration: 0.001ms !important;
+}
+
+/* In-app "High contrast" preference. */
+.high-contrast {
+  --tw-border-opacity: 1;
+}
+.high-contrast .border-border {
+  border-color: #64748b;
+}
+.high-contrast p,
+.high-contrast span,
+.high-contrast dd,
+.high-contrast dt {
+  color: #0f172a;
+}
+.high-contrast .text-slate-400,
+.high-contrast .text-slate-500 {
+  color: #334155;
+}
+
+/* In-app "Large text" preference. */
+.large-text {
+  font-size: 112.5%;
+}
+
+@media print {
+  header,
+  nav,
+  footer {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+  }
+  body {
+    background: white;
+  }
+}
