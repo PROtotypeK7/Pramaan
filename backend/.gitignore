@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+uploads/*
+!uploads/.gitkeep
+uploads/forensics/*
+!uploads/forensics/.gitkeep
+reports/*
+!reports/.gitkeep
+.pytest_cache/
+.idea/
+.vscode/

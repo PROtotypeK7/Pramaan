@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: pramaan-backend
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-render.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 180
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: FLASK_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: DATABASE_NAME
+        value: pramaan
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: OCR_ENGINE
+        value: none
+      - key: FACE_ENGINE
+        value: none
+      - key: ENABLE_FORENSICS
+        value: "true"
+      - key: ENABLE_FORENSIC_ML
+        value: "true"
+      - key: SEED_OFFICER_ID
+        value: demo-officer
+      - key: SEED_OFFICER_PASSWORD
+        sync: false
